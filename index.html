@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PIZETA 🍕</title>
+  <style>
+    :root {
+      --rojo: #8b2c2c;
+      --naranja: #e65c2c;
+      --amarillo: #f6c948;
+      --gris: #888;
+      --fondo: #fff;
+      --fuente: 'Arial', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--fuente);
+      background: var(--fondo);
+      color: var(--rojo);
+    }
+
+    header {
+      background: var(--fondo);
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--naranja);
+    }
+
+    header h1 {
+      font-size: 2rem;
+    }
+
+    nav a {
+      margin-left: 1rem;
+      text-decoration: none;
+      color: var(--rojo);
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: var(--amarillo);
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero button {
+      background: var(--naranja);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .menu, .formulario, .contacto {
+      max-width: 800px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+
+    .menu h3, .formulario h3, .contacto h3 {
+      border-left: 5px solid var(--naranja);
+      padding-left: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .item {
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed var(--gris);
+    }
+
+    .item span {
+      float: right;
+      font-weight: bold;
+      color: var(--naranja);
+    }
+
+    #pedido-form input,
+    #pedido-form textarea,
+    #pedido-form select {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--gris);
+      border-radius: 4px;
+      font-family: var(--fuente);
+    }
+
+    #pedido-form button {
+      background: var(--naranja);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    footer {
+      background: var(--rojo);
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+      }
+
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍕 PIZETA</h1>
+    <nav>
+      <a href="#menu">Menú</a>
+      <a href="#formulario">Pedido</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>¡Las mejores pizzetas artesanales!</h2>
+    <button onclick="location.href='#formulario'">Hacé tu pedido</button>
+  </section>
+
+  <section id="menu" class="menu">
+    <h3>Menú</h3>
+    <div class="item">🍕 Mini Pizzeta con Mozzarella <span>$50</span><br><small>Tamaño 10 cm - salsa de tomate y mozzarella</small></div>
+    <div class="item">🍕 Pizzeta con Mozzarella <span>$150</span><br><small>Tamaño 20 cm - salsa de tomate y mozzarella</small></div>
+    <div class="item">🍕 Mini Pizzeta <span>$30</span><br><small>Tamaño 10 cm - salsa de tomate</small></div>
+    <div class="item">🍕 Pizzeta <span>$110</span><br><small>Tamaño 20 cm - salsa de tomate</small></div>
+  </section>
+
+  <section id="formulario" class="formulario">
+    <h3>Formulario de Pedido</h3>
+    <div id="pedido-form">
+      <input type="text" id="nombre" placeholder="Nombre completo" required />
+      <input type="tel" id="telefono" placeholder="Teléfono" required />
+      <input type="text" id="direccion" placeholder="Dirección de entrega" required />
+      <select id="producto">
+        <option value="">Elegí tu pizzeta</option>
+        <option value="Mini Pizzeta con Mozzarella - $50">Mini Pizzeta con Mozzarella</option>
+        <option value="Pizzeta con Mozzarella - $150">Pizzeta con Mozzarella</option>
+        <option value="Mini Pizzeta - $30">Mini Pizzeta</option>
+        <option value="Pizzeta - $110">Pizzeta</option>
+      </select>
+      <textarea id="comentario" rows="4" placeholder="Comentarios adicionales o preferencia horaria"></textarea>
+      <button onclick="enviarPedido()">Confirmar pedido</button>
+    </div>
+  </section>
+
+  <section id="contacto" class="contacto">
+    <h3>Contacto</h3>
+    <p><strong>Teléfono:</strong> 092-644-164</p>
+    <p><strong>Instagram:</strong> <a href="https://instagram.com/pi_zeta.uy" target="_blank">@pi_zeta.uy</a></p>
+    <p><strong>Envíos sin cargo</strong> en tu zona 📦</p>
+  </section>
+
+  <footer>
+    © 2025 PIZETA - Hecho con mucho queso 🧀
+  </footer>
+
+  <script>
+    function enviarPedido() {
+      const nombre = document.getElementById("nombre").value;
+      const telefono = document.getElementById("telefono").value;
+      const direccion = document.getElementById("direccion").value;
+      const producto = document.getElementById("producto").value;
+      const comentario = document.getElementById("comentario").value;
+
+      if (!nombre || !telefono || !direccion || !producto) {
+        alert("Por favor completá todos los campos obligatorios.");
+        return;
+      }
+
+      const mensaje = `
+👋 Hola, soy *${nombre}*
+Quiero hacer un pedido:
+
+📦 Producto: *${producto}*
+📍 Dirección: ${direccion}
+📱 Teléfono: ${telefono}
+📝 Comentario: ${comentario || "Ninguno"}
+
+Gracias 🙌
+      `.trim();
+
+      const numero = "59892644164"; // Tu número sin espacios ni signos
+      const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+
+      window.open(url, "_blank");
+    }
+  </script>
+
+</body>
+</html>
